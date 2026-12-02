@@ -20,7 +20,7 @@ GameObject:
   - component: {fileID: -843701317700004584}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -271,6 +271,9 @@ MonoBehaviour:
   fireCooldown: 0.4
   spawnOffset: 1
   knockbackDecay: 20
+  grabRange: 2
+  throwForce: 10
+  throwUpward: 0.3
 --- !u!82 &-843701317700004584
 AudioSource:
   m_ObjectHideFlags: 0
