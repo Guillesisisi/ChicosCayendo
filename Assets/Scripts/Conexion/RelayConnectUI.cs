@@ -1,148 +1,193 @@
-using System;
-using System.Net;
-using System.Net.Sockets;
-using System.Text;
+using System.Threading.Tasks;
+using TMPro;
 using Unity.Netcode;
 using Unity.Netcode.Transports.UTP;
+using Unity.Networking.Transport.Relay;
+using Unity.Services.Authentication;
+using Unity.Services.Core;
+using Unity.Services.Relay;
+using Unity.Services.Relay.Models;
 using UnityEngine;
+using UnityEngine.UI;
 
-public class LanConnectUI : MonoBehaviour
+// Pon este script en cualquier objeto de la escena (por ejemplo, en el Canvas)
+// y arrastra los elementos de tu Canvas a los campos del Inspector.
+public class RelayCanvasMenu : MonoBehaviour
 {
-    public ushort port = 7777;
+    [Header("Paneles")]
+    public GameObject menuPanel;          // Panel con Crear partida / Unirse
+    public GameObject hudPanel;           // Panel que se ve ya conectado (opcional)
 
-    private string input = "";
-    private string status = "";
-    private string localIp = "";
-    private string localCode = "";
+    [Header("Menú principal")]
+    public Button hostButton;
+    public Button joinButton;
+    public TMP_InputField codeInput;
+    public TMP_Text statusText;           // opcional
 
-    private const string Chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    [Header("Panel conectado (opcional)")]
+    public TMP_Text codeLabel;            // muestra el código del host
+    public Button copyButton;
+    public Button disconnectButton;
+
+    [Header("Ajustes")]
+    public int maxPlayers = 8;
+    public Color normalColor = new Color(0.7f, 0.75f, 0.85f);
+    public Color errorColor = new Color(0.95f, 0.35f, 0.4f);
+
+    private string currentCode = "";
 
     private void Start()
     {
-        localIp = GetLocalIPv4();
-        localCode = IpToCode(localIp);
+        if (hostButton) hostButton.onClick.AddListener(HostGame);
+        if (joinButton) joinButton.onClick.AddListener(JoinGame);
+        if (copyButton) copyButton.onClick.AddListener(CopyCode);
+        if (disconnectButton) disconnectButton.onClick.AddListener(Disconnect);
+
+        if (codeInput)
+        {
+            codeInput.characterLimit = 8;
+            codeInput.onValueChanged.AddListener(v =>
+            {
+                string up = v.ToUpper();
+                if (up != v) codeInput.SetTextWithoutNotify(up);
+            });
+        }
+
+        if (NetworkManager.Singleton != null)
+            NetworkManager.Singleton.OnClientDisconnectCallback += OnClientDisconnected;
+
+        SetStatus("", false);
     }
 
-    private void OnGUI()
+    private void OnDestroy()
+    {
+        if (NetworkManager.Singleton != null)
+            NetworkManager.Singleton.OnClientDisconnectCallback -= OnClientDisconnected;
+    }
+
+    private void OnClientDisconnected(ulong id)
     {
         var nm = NetworkManager.Singleton;
-        if (nm == null)
+        if (nm != null && !nm.IsServer)
+            SetStatus("Desconectado de la partida", true);
+    }
+
+    // Muestra el menú o el panel de partida según el estado de la red
+    private void Update()
+    {
+        var nm = NetworkManager.Singleton;
+        if (nm == null) return;
+
+        bool connected = nm.IsListening;
+
+        if (menuPanel && menuPanel.activeSelf == connected) menuPanel.SetActive(!connected);
+        if (hudPanel && hudPanel.activeSelf != connected) hudPanel.SetActive(connected);
+
+        if (connected)
         {
-            GUILayout.Label("No hay NetworkManager en la escena");
+            if (codeLabel)
+                codeLabel.text = nm.IsHost ? "Código: " + currentCode
+                                           : (nm.IsConnectedClient ? "Conectado" : "Conectando...");
+            if (copyButton) copyButton.gameObject.SetActive(nm.IsHost);
+        }
+    }
+
+    // ---------- Relay ----------
+
+    private async Task EnsureSignedIn()
+    {
+        if (UnityServices.State == ServicesInitializationState.Uninitialized)
+            await UnityServices.InitializeAsync();
+
+        if (!AuthenticationService.Instance.IsSignedIn)
+            await AuthenticationService.Instance.SignInAnonymouslyAsync();
+    }
+
+    private async void HostGame()
+    {
+        SetBusy(true);
+        SetStatus("Creando partida...", false);
+        try
+        {
+            await EnsureSignedIn();
+
+            Allocation alloc = await RelayService.Instance.CreateAllocationAsync(maxPlayers - 1);
+            currentCode = await RelayService.Instance.GetJoinCodeAsync(alloc.AllocationId);
+
+            var transport = NetworkManager.Singleton.GetComponent<UnityTransport>();
+            transport.SetRelayServerData(new RelayServerData(alloc, "dtls"));
+
+            if (!NetworkManager.Singleton.StartHost())
+                SetStatus("No se pudo iniciar el host", true);
+            else
+                SetStatus("", false);
+        }
+        catch (System.Exception e)
+        {
+            SetStatus("Error: " + e.Message, true);
+            Debug.LogException(e);
+        }
+        SetBusy(false);
+    }
+
+    private async void JoinGame()
+    {
+        string code = codeInput ? codeInput.text.Trim().ToUpper() : "";
+        if (code.Length == 0)
+        {
+            SetStatus("Escribe el código de la partida", true);
             return;
         }
 
-        GUILayout.BeginArea(new Rect(20, 20, 320, 360));
-
-        if (!nm.IsListening)
+        SetBusy(true);
+        SetStatus("Conectando...", false);
+        try
         {
-            if (GUILayout.Button("Crear partida (Host)", GUILayout.Height(40)))
-            {
-                var t = nm.GetComponent<UnityTransport>();
-                t.SetConnectionData("127.0.0.1", port, "0.0.0.0");
-                if (!nm.StartHost()) status = "No se pudo iniciar el host";
-                else status = "";
-            }
+            await EnsureSignedIn();
 
-            GUILayout.Space(15);
-            GUILayout.Label("IP o código del host:");
-            input = GUILayout.TextField(input, 20);
+            JoinAllocation join = await RelayService.Instance.JoinAllocationAsync(code);
 
-            if (GUILayout.Button("Unirse", GUILayout.Height(40)))
-            {
-                string ip = ResolveInput(input);
-                if (ip == null)
-                {
-                    status = "IP o código no válido";
-                }
-                else
-                {
-                    var t = nm.GetComponent<UnityTransport>();
-                    t.SetConnectionData(ip, port);
-                    status = nm.StartClient() ? "Conectando a " + ip + "..." : "No se pudo iniciar el cliente";
-                }
-            }
-        }
-        else
-        {
-            if (nm.IsHost)
-            {
-                GUILayout.Label("Eres el HOST");
-                GUILayout.Label("IP:  " + localIp);
-                GUILayout.Label("CÓDIGO:  " + localCode);
-            }
+            var transport = NetworkManager.Singleton.GetComponent<UnityTransport>();
+            transport.SetRelayServerData(new RelayServerData(join, "dtls"));
+
+            if (!NetworkManager.Singleton.StartClient())
+                SetStatus("No se pudo iniciar el cliente", true);
             else
-            {
-                GUILayout.Label(nm.IsConnectedClient ? "Conectado como CLIENTE" : "Conectando...");
-            }
-
-            if (GUILayout.Button("Desconectar", GUILayout.Height(40)))
-                nm.Shutdown();
+                SetStatus("", false);
         }
+        catch (System.Exception e)
+        {
+            SetStatus("Código inválido o sin conexión", true);
+            Debug.LogException(e);
+        }
+        SetBusy(false);
+    }
 
-        GUILayout.Label(status);
-        GUILayout.EndArea();
+    private void CopyCode()
+    {
+        GUIUtility.systemCopyBuffer = currentCode;
+        SetStatus("Código copiado", false);
+    }
+
+    private void Disconnect()
+    {
+        NetworkManager.Singleton.Shutdown();
+        currentCode = "";
+        SetStatus("", false);
     }
 
     // ---------- Utilidades ----------
 
-    // Acepta una IP (192.168.1.35) o un código (base 36)
-    private string ResolveInput(string text)
+    private void SetBusy(bool busy)
     {
-        text = text.Trim();
-        if (text.Length == 0) return null;
-
-        if (text.Contains("."))
-            return IPAddress.TryParse(text, out _) ? text : null;
-
-        return CodeToIp(text.ToUpper());
+        if (hostButton) hostButton.interactable = !busy;
+        if (joinButton) joinButton.interactable = !busy;
     }
 
-    private static string GetLocalIPv4()
+    private void SetStatus(string msg, bool error)
     {
-        try
-        {
-            using (var s = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, 0))
-            {
-                s.Connect("8.8.8.8", 65530); // no envía nada, solo elige la interfaz
-                return ((IPEndPoint)s.LocalEndPoint).Address.ToString();
-            }
-        }
-        catch
-        {
-            foreach (var ip in Dns.GetHostEntry(Dns.GetHostName()).AddressList)
-                if (ip.AddressFamily == AddressFamily.InterNetwork)
-                    return ip.ToString();
-            return "127.0.0.1";
-        }
-    }
-
-    private static string IpToCode(string ip)
-    {
-        byte[] b = IPAddress.Parse(ip).GetAddressBytes();
-        ulong v = ((ulong)b[0] << 24) | ((ulong)b[1] << 16) | ((ulong)b[2] << 8) | b[3];
-        if (v == 0) return "0";
-
-        var sb = new StringBuilder();
-        while (v > 0)
-        {
-            sb.Insert(0, Chars[(int)(v % 36)]);
-            v /= 36;
-        }
-        return sb.ToString();
-    }
-
-    private static string CodeToIp(string code)
-    {
-        ulong v = 0;
-        foreach (char c in code)
-        {
-            int i = Chars.IndexOf(c);
-            if (i < 0) return null;
-            v = v * 36 + (ulong)i;
-        }
-        if (v > uint.MaxValue) return null;
-
-        return $"{(v >> 24) & 255}.{(v >> 16) & 255}.{(v >> 8) & 255}.{v & 255}";
+        if (!statusText) return;
+        statusText.text = msg;
+        statusText.color = error ? errorColor : normalColor;
     }
 }
