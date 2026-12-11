@@ -16,6 +16,6 @@ public class RotatingObstacle : NetworkBehaviour
     private void FixedUpdate()
     {
         if (!IsServer) return;
-        rb.MoveRotation(rb.rotation * Quaternion.Euler(0f, degreesPerSecond * Time.fixedDeltaTime, 0f));
+        rb.MoveRotation(rb.rotation * Quaternion.Euler(0f, 0f, degreesPerSecond * Time.fixedDeltaTime));
     }
 }

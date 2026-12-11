@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Arte/3D/Memory/Figuras_Prefabs/Molinillo.prefab.meta
+guid: f8ed1b8a6ec1c554f9d0823ab60d8b83
+========
 guid: 3269a182c3da9e744aa2c3bbcb25d233
+>>>>>>>> Develop:Assets/Arte/3D/Memory/Figuras_Prefabs/cuadrado.prefab.meta
 PrefabImporter:
   externalObjects: {}
   userData: 
