@@ -198,6 +198,65 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1137570587
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1137570589}
+  - component: {fileID: 1137570588}
+  m_Layer: 0
+  m_Name: HUD
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1137570588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1137570587}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b383a4869e2b9b94790511bc4dd2dfae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FallGuysMenuUI
+  gameTitle: MI JUEGO
+  subtitle: "\xA1Prep\xE1rate para el caos!"
+  maxPlayers: 8
+  font: {fileID: 0}
+  bgTopColor: {r: 0.45, g: 0.25, b: 0.95, a: 1}
+  bgBottomColor: {r: 1, g: 0.35, b: 0.7, a: 1}
+  cardColor: {r: 1, g: 0.98, b: 0.94, a: 1}
+  outlineColor: {r: 0.17, g: 0.08, b: 0.38, a: 1}
+  titleColor: {r: 1, g: 0.87, b: 0.15, a: 1}
+  primaryColor: {r: 1, g: 0.3, b: 0.55, a: 1}
+  secondaryColor: {r: 0.1, g: 0.75, b: 1, a: 1}
+  dangerColor: {r: 1, g: 0.38, b: 0.25, a: 1}
+  fieldColor: {r: 0.92, g: 0.9, b: 0.99, a: 1}
+  textColor: {r: 0.17, g: 0.08, b: 0.38, a: 1}
+  mutedTextColor: {r: 0.45, g: 0.38, b: 0.65, a: 1}
+--- !u!4 &1137570589
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1137570587}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.11855, y: -0, z: -3.76894}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1440887521
 GameObject:
   m_ObjectHideFlags: 0
@@ -424,3 +483,4 @@ SceneRoots:
   - {fileID: 1440887524}
   - {fileID: 1551760744}
   - {fileID: 112151117}
+  - {fileID: 1137570589}

@@ -15,7 +15,11 @@ public class Bumper : NetworkBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
+        Debug.Log("Colisión detectada");
+
         if (!IsServer) return;
+
+        Debug.Log("Soy el servidor");
 
         var player = collision.collider.GetComponentInParent<PlayerController>();
         if (player == null) return;
