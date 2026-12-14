@@ -809,7 +809,7 @@ MonoBehaviour:
   NetworkConfig:
     ProtocolVersion: 0
     NetworkTransport: {fileID: 1327093327}
-    PlayerPrefab: {fileID: 2054610611139124545, guid: 002673769ff0a3146a41d664950cd72c, type: 3}
+    PlayerPrefab: {fileID: 5489812998286789275, guid: d4fd8a6533c16be47bcfbffd0cccb52d, type: 3}
     Prefabs:
       NetworkPrefabsLists:
       - {fileID: 11400000, guid: 934d81d7a6fee4b4fa5d21b85688946f, type: 2}
