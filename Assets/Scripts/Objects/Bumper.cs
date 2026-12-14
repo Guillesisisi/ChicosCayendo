@@ -1,3 +1,4 @@
+using DG.Tweening;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -5,6 +6,7 @@ using UnityEngine;
 public class Bumper : NetworkBehaviour
 {
     public float force = 12f;
+    public float bounceTime;
 
     private void Awake()
     {
@@ -17,9 +19,17 @@ public class Bumper : NetworkBehaviour
 
         var player = collision.collider.GetComponentInParent<PlayerController>();
         if (player == null) return;
-
        
         Vector3 dir = player.transform.position - transform.position;
         player.ApplyKnockback(dir, force);
+
+        transform.DOKill();
+        
+        Vector3 originalScale = transform.localScale;
+
+        Sequence sequence = DOTween.Sequence();
+        sequence.Append(transform.DOScale(1.2f, bounceTime).SetEase(Ease.InExpo));
+        sequence.Append(transform.DOScale(originalScale, bounceTime * 7).SetEase(Ease.OutBounce));
+
     }
 }
