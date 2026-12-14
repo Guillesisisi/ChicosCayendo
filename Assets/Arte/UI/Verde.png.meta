@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 5a77cbe0e2b140249991f39ae6b74bf5
+guid: 8a20617171858274195a0acc3a8422ce
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 9012956868442503646
-    second: IMG_5420_0
+      213: -8432653952069585967
+    second: Verde_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,23 +100,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: IMG_5420_0
+      name: Verde_0
       rect:
         serializedVersion: 2
-        x: 773
-        y: 52
-        width: 669
-        height: 253
+        x: 0
+        y: 0
+        width: 832
+        height: 322
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ed9be67e484741d70800000000000000
-      internalID: 9012956868442503646
+      spriteID: 1d33911a8e139fa80800000000000000
+      internalID: -8432653952069585967
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 83fb4554d4c198f4a920235028c8b155
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      IMG_5420_0: 9012956868442503646
+      Verde_0: -8432653952069585967
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
