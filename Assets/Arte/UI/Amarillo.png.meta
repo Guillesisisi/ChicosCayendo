@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 2ee210b0d104fa44e984b279a349893a
+guid: bc049fb23a400ba43852c8cff8418e7f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4839624134153643068
-    second: IMG_5421_0
+      213: -3988303255311248835
+    second: Amarillo_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,23 +100,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: IMG_5421_0
+      name: Amarillo_0
       rect:
         serializedVersion: 2
-        x: 776
-        y: 342
-        width: 654
-        height: 246
+        x: 0
+        y: 0
+        width: 832
+        height: 322
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c34a2a2328cc92340800000000000000
-      internalID: 4839624134153643068
+      spriteID: d3293aaf153b6a8c0800000000000000
+      internalID: -3988303255311248835
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 1a07c75ab1cbe504e94055ee3bb127fd
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      IMG_5421_0: 4839624134153643068
+      Amarillo_0: -3988303255311248835
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

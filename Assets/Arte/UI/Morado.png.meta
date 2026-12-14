@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f5106941ecc61954eaccc4d3a8000ad1
+guid: 873992ac5347bea479a9c38339e50acb
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5478167092464040899
-    second: IMG_5419_0
+      213: 2269135297362756312
+    second: Morado_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,23 +100,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: IMG_5419_0
+      name: Morado_0
       rect:
         serializedVersion: 2
-        x: 96
-        y: 49
-        width: 661
-        height: 250
+        x: 0
+        y: 0
+        width: 832
+        height: 322
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d344271dd04a9f3b0800000000000000
-      internalID: -5478167092464040899
+      spriteID: 8d28b92d7869d7f10800000000000000
+      internalID: 2269135297362756312
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: d2e8bf13f8ffec24fa204e002e1c3e0a
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      IMG_5419_0: -5478167092464040899
+      Morado_0: 2269135297362756312
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
