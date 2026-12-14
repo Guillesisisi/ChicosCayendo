@@ -1,12 +1,10 @@
 using Unity.Netcode;
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody))]
 public class RotatingObstacle : NetworkBehaviour
 {
     public float degreesPerSecond = 90f;
     private Rigidbody rb;
-
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -16,6 +14,6 @@ public class RotatingObstacle : NetworkBehaviour
     private void FixedUpdate()
     {
         if (!IsServer) return;
-        rb.MoveRotation(rb.rotation * Quaternion.Euler(0f, 0f, degreesPerSecond * Time.fixedDeltaTime));
+        rb.MoveRotation(rb.rotation * Quaternion.Euler( 0f, 0f, degreesPerSecond * Time.fixedDeltaTime));
     }
 }
