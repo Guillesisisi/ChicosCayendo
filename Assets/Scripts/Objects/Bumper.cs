@@ -21,8 +21,13 @@ public class Bumper : NetworkBehaviour
 
         Debug.Log("Soy el servidor");
 
-        var player = collision.collider.GetComponentInParent<PlayerController>();
-        if (player == null) return;
+
+        var player = collision.collider.GetComponentInParent<PlayerCC>();
+        if (player == null)
+        {
+            Debug.Log("player vacio");
+            return;
+        }
        
         Vector3 dir = player.transform.position - transform.position;
         player.ApplyKnockback(dir, force);
