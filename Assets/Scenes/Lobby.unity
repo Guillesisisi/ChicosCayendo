@@ -805,93 +805,6 @@ Transform:
   - {fileID: 1269653200}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &732593064
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 3141471143743468981, guid: 68be96a6d39326147b51cace2df9f6ec, type: 3}
-      propertyPath: m_InScenePlaced
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3141471143743468981, guid: 68be96a6d39326147b51cace2df9f6ec, type: 3}
-      propertyPath: GlobalObjectIdHash
-      value: 582134473
-      objectReference: {fileID: 0}
-    - target: {fileID: 3141471143743468981, guid: 68be96a6d39326147b51cace2df9f6ec, type: 3}
-      propertyPath: InScenePlacedSourceGlobalObjectIdHash
-      value: 672111259
-      objectReference: {fileID: 0}
-    - target: {fileID: 4196554310743239932, guid: 68be96a6d39326147b51cace2df9f6ec, type: 3}
-      propertyPath: MaxDistance
-      value: 1.01086
-      objectReference: {fileID: 0}
-    - target: {fileID: 4196554310743239932, guid: 68be96a6d39326147b51cace2df9f6ec, type: 3}
-      propertyPath: MinDistance
-      value: 1.01086
-      objectReference: {fileID: 0}
-    - target: {fileID: 7700713734549145071, guid: 68be96a6d39326147b51cace2df9f6ec, type: 3}
-      propertyPath: m_Name
-      value: Muchas cositas Variant
-      objectReference: {fileID: 0}
-    - target: {fileID: 8014197206740804921, guid: 68be96a6d39326147b51cace2df9f6ec, type: 3}
-      propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'mixamorig:Hips'\n\tTransform 'mixamorig:LeftFoot'\n\tTransform
-        'mixamorig:LeftHandIndex1'\n\tTransform 'mixamorig:Spine1'\n\tTransform 'mixamorig:LeftToeBase'\n\tTransform
-        'mixamorig:RightArm'\n\tTransform 'mixamorig:LeftLeg'\n\tTransform 'mixamorig:LeftShoulder'\n\tTransform
-        'mixamorig:RightFoot'\n\tTransform 'mixamorig:Head'\n\tand more ...\n\tFrom
-        animation clip 'mixamo.com'"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8866990020846210905, guid: 68be96a6d39326147b51cace2df9f6ec, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -31.19816
-      objectReference: {fileID: 0}
-    - target: {fileID: 8866990020846210905, guid: 68be96a6d39326147b51cace2df9f6ec, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8866990020846210905, guid: 68be96a6d39326147b51cace2df9f6ec, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -5.58513
-      objectReference: {fileID: 0}
-    - target: {fileID: 8866990020846210905, guid: 68be96a6d39326147b51cace2df9f6ec, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8866990020846210905, guid: 68be96a6d39326147b51cace2df9f6ec, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8866990020846210905, guid: 68be96a6d39326147b51cace2df9f6ec, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8866990020846210905, guid: 68be96a6d39326147b51cace2df9f6ec, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8866990020846210905, guid: 68be96a6d39326147b51cace2df9f6ec, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8866990020846210905, guid: 68be96a6d39326147b51cace2df9f6ec, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8866990020846210905, guid: 68be96a6d39326147b51cace2df9f6ec, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 68be96a6d39326147b51cace2df9f6ec, type: 3}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1185,7 +1098,7 @@ MonoBehaviour:
   NetworkConfig:
     ProtocolVersion: 0
     NetworkTransport: {fileID: 1327093327}
-    PlayerPrefab: {fileID: 7700713734549145071, guid: 68be96a6d39326147b51cace2df9f6ec, type: 3}
+    PlayerPrefab: {fileID: 726288948307824125, guid: 2f58c21d57bb5704ebca4952655e730c, type: 3}
     Prefabs:
       NetworkPrefabsLists:
       - {fileID: 11400000, guid: 934d81d7a6fee4b4fa5d21b85688946f, type: 2}
@@ -1718,7 +1631,7 @@ GameObject:
   - component: {fileID: 2111772857}
   - component: {fileID: 2111772856}
   - component: {fileID: 2111772855}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Plane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1813,7 +1726,7 @@ Transform:
   m_GameObject: {fileID: 2111772854}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.09, y: 0, z: -6.98}
+  m_LocalPosition: {x: 0, y: 0, z: -6.58}
   m_LocalScale: {x: 2.2869, y: 2.2869, z: 2.2869}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1905,4 +1818,3 @@ SceneRoots:
   - {fileID: 1464378571}
   - {fileID: 2137187758}
   - {fileID: 678752196}
-  - {fileID: 732593064}
