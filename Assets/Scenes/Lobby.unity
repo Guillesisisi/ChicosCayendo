@@ -119,50 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &196929058
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 196929059}
-  - component: {fileID: 196929060}
-  m_Layer: 0
-  m_Name: UIObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &196929059
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 196929058}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: 0, z: -0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &196929060
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 196929058}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 735643d37e394514d889a62bee7cd77f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::NetworkUI
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -1155,7 +1111,7 @@ GameObject:
   - component: {fileID: 1913875640}
   - component: {fileID: 1913875639}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: FallGuisUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1173,7 +1129,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b383a4869e2b9b94790511bc4dd2dfae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FallGuysMenuUI
-  gameTitle: MI JUEGO
+  gameTitle: CHICOS CAYENDO
   subtitle: "\xA1Prep\xE1rate para el caos!"
   maxPlayers: 8
   font: {fileID: 0}
@@ -1466,7 +1422,6 @@ SceneRoots:
   - {fileID: 376994000}
   - {fileID: 1327093326}
   - {fileID: 1545907552}
-  - {fileID: 196929059}
   - {fileID: 1913875640}
   - {fileID: 2048749265}
   - {fileID: 1464378571}
