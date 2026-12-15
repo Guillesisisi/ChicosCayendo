@@ -10,7 +10,7 @@ public class PlayerCC : NetworkBehaviour
     public float speed = 5f;
     public float jumpForce = 6f;
     public float groundCheckDistance = 0.1f;
-    public float turnSpeed = 150f;      // grados por segundo al pulsar A/D
+    public float rotationSpeed = 720f;
     public AudioClip jumpSound;
     public LayerMask groundMask = ~0;
 
@@ -33,6 +33,9 @@ public class PlayerCC : NetworkBehaviour
     private Renderer rend;
     private Vector2 serverInput;
     private Vector2 lastSentInput;
+    private float serverYaw;            // solo servidor
+    private float lastSentYaw;
+    private PlayerCamera playerCamera;
     private Vector3 knockback;          // solo servidor
     private float nextFireTime;         // solo servidor
     private NetworkGrabbable held;      // solo servidor
@@ -46,6 +49,7 @@ public class PlayerCC : NetworkBehaviour
         col = GetComponent<CapsuleCollider>();
         audioSource = GetComponent<AudioSource>();
         rend = GetComponent<Renderer>();
+        playerCamera = GetComponent<PlayerCamera>();
     }
 
     public override void OnNetworkSpawn()
@@ -57,6 +61,13 @@ public class PlayerCC : NetworkBehaviour
 
         if (IsServer)
         {
+            if (SpawnPoint.All.Count > 0)
+            {
+                Vector3 pos = SpawnPoint.All[(int)(OwnerClientId % (ulong)SpawnPoint.All.Count)].transform.position;
+                transform.position = pos;
+                rb.position = pos;
+                rb.linearVelocity = Vector3.zero;
+            }
             playerName.Value = "Jugador " + OwnerClientId;
             playerColor.Value = RandomColor();
             ApplyColor(playerColor.Value);
@@ -129,13 +140,17 @@ public class PlayerCC : NetworkBehaviour
         if (kb.sKey.isPressed || kb.downArrowKey.isPressed) v -= 1f;
         if (kb.wKey.isPressed || kb.upArrowKey.isPressed) v += 1f;
 
-        // x = giro, y = avance (no se normaliza: son cosas independientes)
-        Vector2 input = new Vector2(h, v);
+        Vector2 input = new Vector2(h, v).normalized;
+        float yaw = playerCamera != null ? playerCamera.Yaw : 0f;
 
-        if (input != lastSentInput)
+        // Envia si cambian las teclas, o si gira la camara mientras te mueves
+        bool turned = input != Vector2.zero && Mathf.Abs(Mathf.DeltaAngle(yaw, lastSentYaw)) > 2f;
+
+        if (input != lastSentInput || turned)
         {
             lastSentInput = input;
-            SubmitInputServerRpc(input);
+            lastSentYaw = yaw;
+            SubmitInputServerRpc(input, yaw);
         }
 
         if (kb.spaceKey.wasPressedThisFrame) JumpServerRpc();
@@ -147,9 +162,10 @@ public class PlayerCC : NetworkBehaviour
     // ---------- RPCs ----------
 
     [ServerRpc]
-    private void SubmitInputServerRpc(Vector2 input)
+    private void SubmitInputServerRpc(Vector2 input, float yaw)
     {
-        serverInput = new Vector2(Mathf.Clamp(input.x, -1f, 1f), Mathf.Clamp(input.y, -1f, 1f));
+        serverInput = Vector2.ClampMagnitude(input, 1f);
+        serverYaw = yaw;
     }
 
     [ServerRpc]
@@ -240,15 +256,21 @@ public class PlayerCC : NetworkBehaviour
     {
         if (!IsServer) return;
 
-        // A/D giran al personaje
-        float turn = serverInput.x * turnSpeed * Time.fixedDeltaTime;
-        Quaternion newRotation = rb.rotation * Quaternion.Euler(0f, turn, 0f);
-        rb.MoveRotation(newRotation);
+        // Las teclas son relativas a hacia donde mira la camara
+        Vector3 moveDirection = Quaternion.Euler(0f, serverYaw, 0f)
+                              * new Vector3(serverInput.x, 0f, serverInput.y);
+
+        Vector3 horizontal = moveDirection * speed + knockback;
+        rb.linearVelocity = new Vector3(horizontal.x, rb.linearVelocity.y, horizontal.z);
         rb.angularVelocity = Vector3.zero;
 
-        // W/S avanzan y retroceden hacia donde mira
-        Vector3 horizontal = newRotation * Vector3.forward * (serverInput.y * speed) + knockback;
-        rb.linearVelocity = new Vector3(horizontal.x, rb.linearVelocity.y, horizontal.z);
+        // El personaje mira hacia donde camina
+        if (moveDirection.sqrMagnitude > 0.001f)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(moveDirection, Vector3.up);
+            rb.MoveRotation(Quaternion.RotateTowards(
+                rb.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime));
+        }
 
         knockback = Vector3.MoveTowards(knockback, Vector3.zero, knockbackDecay * Time.fixedDeltaTime);
     }
