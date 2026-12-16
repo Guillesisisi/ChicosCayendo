@@ -119,6 +119,50 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &32386815
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 32386816}
+  - component: {fileID: 32386817}
+  m_Layer: 0
+  m_Name: SpawnPoint1
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &32386816
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 32386815}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: -4.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 761162200}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &32386817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 32386815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d24430b8d544fa4c88060acc1be1fa5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
 --- !u!1001 &76322614
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -170,6 +214,10 @@ PrefabInstance:
     - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
       propertyPath: m_Name
       value: Plat2 (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -263,6 +311,10 @@ PrefabInstance:
     - target: {fileID: 3246821828155630554, guid: 46cb416279aa3584b9fa4ff0a3764468, type: 3}
       propertyPath: m_Name
       value: Plat1 (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3246821828155630554, guid: 46cb416279aa3584b9fa4ff0a3764468, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -359,6 +411,10 @@ PrefabInstance:
     - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
       propertyPath: m_Name
       value: Plat2 (32)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -554,6 +610,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat2 (25)
       objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -615,6 +675,10 @@ PrefabInstance:
     - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
       propertyPath: m_Name
       value: Plat2 (12)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -678,6 +742,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat1
       objectReference: {fileID: 0}
+    - target: {fileID: 3246821828155630554, guid: 46cb416279aa3584b9fa4ff0a3764468, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -739,6 +807,10 @@ PrefabInstance:
     - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
       propertyPath: m_Name
       value: Plat2 (29)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -802,6 +874,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat2 (13)
       objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -864,6 +940,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat2 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -925,6 +1005,10 @@ PrefabInstance:
     - target: {fileID: 3971452004871239094, guid: 809290f4514bf5948b99b1c57a1d135f, type: 3}
       propertyPath: m_Name
       value: Palo1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3971452004871239094, guid: 809290f4514bf5948b99b1c57a1d135f, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -993,6 +1077,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat2 (28)
       objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1054,6 +1142,10 @@ PrefabInstance:
     - target: {fileID: 3971452004871239094, guid: 809290f4514bf5948b99b1c57a1d135f, type: 3}
       propertyPath: m_Name
       value: Palo1 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3971452004871239094, guid: 809290f4514bf5948b99b1c57a1d135f, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1117,6 +1209,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat2 (11)
       objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1127,6 +1223,38 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 224282941382554045, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
   m_PrefabInstance: {fileID: 742309537}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &761162199
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 761162200}
+  m_Layer: 0
+  m_Name: SpawnPoints
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &761162200
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 761162199}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.15213, y: -2.68233, z: 15.55427}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 32386816}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &764634910
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1178,6 +1306,10 @@ PrefabInstance:
     - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
       propertyPath: m_Name
       value: Plat2 (24)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1240,6 +1372,10 @@ PrefabInstance:
     - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
       propertyPath: m_Name
       value: Plat2 (27)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1519,6 +1655,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat1 (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 3246821828155630554, guid: 46cb416279aa3584b9fa4ff0a3764468, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1539,11 +1679,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 224282941382554045, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -38.499992
+      value: -38.499985
       objectReference: {fileID: 0}
     - target: {fileID: 224282941382554045, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 15
+      value: 14.5
       objectReference: {fileID: 0}
     - target: {fileID: 224282941382554045, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1581,6 +1721,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat2 (31)
       objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1601,11 +1745,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 224282941382554045, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -42.499992
+      value: -42.499985
       objectReference: {fileID: 0}
     - target: {fileID: 224282941382554045, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 15
+      value: 14.5
       objectReference: {fileID: 0}
     - target: {fileID: 224282941382554045, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1642,6 +1786,10 @@ PrefabInstance:
     - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
       propertyPath: m_Name
       value: Plat2 (30)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1704,6 +1852,10 @@ PrefabInstance:
     - target: {fileID: 3971452004871239094, guid: 809290f4514bf5948b99b1c57a1d135f, type: 3}
       propertyPath: m_Name
       value: Palo1 (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3971452004871239094, guid: 809290f4514bf5948b99b1c57a1d135f, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1837,6 +1989,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat2 (15)
       objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1899,6 +2055,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat2 (23)
       objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1920,6 +2080,10 @@ PrefabInstance:
     - target: {fileID: 2034746635183591541, guid: a87dc960401ebe040a5549674ed86fb5, type: 3}
       propertyPath: m_Name
       value: Plat circular
+      objectReference: {fileID: 0}
+    - target: {fileID: 2034746635183591541, guid: a87dc960401ebe040a5549674ed86fb5, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 5557993400071232217, guid: a87dc960401ebe040a5549674ed86fb5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2031,6 +2195,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat1 (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 3246821828155630554, guid: 46cb416279aa3584b9fa4ff0a3764468, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2093,6 +2261,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat2 (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2114,6 +2286,10 @@ PrefabInstance:
     - target: {fileID: 155023366743265175, guid: b2135988457679c41bbfed0a460d1797, type: 3}
       propertyPath: m_Name
       value: Palo2
+      objectReference: {fileID: 0}
+    - target: {fileID: 155023366743265175, guid: b2135988457679c41bbfed0a460d1797, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 2188960799538746395, guid: b2135988457679c41bbfed0a460d1797, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2222,6 +2398,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat2 (22)
       objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2283,6 +2463,10 @@ PrefabInstance:
     - target: {fileID: 3246821828155630554, guid: 46cb416279aa3584b9fa4ff0a3764468, type: 3}
       propertyPath: m_Name
       value: Plat1 (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3246821828155630554, guid: 46cb416279aa3584b9fa4ff0a3764468, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2376,6 +2560,10 @@ PrefabInstance:
     - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
       propertyPath: m_Name
       value: Plat2 (33)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2505,6 +2693,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat2 (35)
       objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2562,7 +2754,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 224282941382554045, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 224282941382554045, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2599,6 +2791,10 @@ PrefabInstance:
     - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
       propertyPath: m_Name
       value: Plat2 (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2662,6 +2858,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Palo1 (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 3971452004871239094, guid: 809290f4514bf5948b99b1c57a1d135f, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2723,6 +2923,10 @@ PrefabInstance:
     - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
       propertyPath: m_Name
       value: Plat2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2922,6 +3126,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat1 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 3246821828155630554, guid: 46cb416279aa3584b9fa4ff0a3764468, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2983,6 +3191,10 @@ PrefabInstance:
     - target: {fileID: 3971452004871239094, guid: 809290f4514bf5948b99b1c57a1d135f, type: 3}
       propertyPath: m_Name
       value: Palo1 (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3971452004871239094, guid: 809290f4514bf5948b99b1c57a1d135f, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3046,6 +3258,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat1 (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 3246821828155630554, guid: 46cb416279aa3584b9fa4ff0a3764468, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3107,6 +3323,10 @@ PrefabInstance:
     - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
       propertyPath: m_Name
       value: Plat2 (21)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3170,6 +3390,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat2 (40)
       objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3231,6 +3455,10 @@ PrefabInstance:
     - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
       propertyPath: m_Name
       value: Plat2 (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3294,6 +3522,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat1 (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 3246821828155630554, guid: 46cb416279aa3584b9fa4ff0a3764468, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3356,6 +3588,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Palo1 (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 3971452004871239094, guid: 809290f4514bf5948b99b1c57a1d135f, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3417,6 +3653,10 @@ PrefabInstance:
     - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
       propertyPath: m_Name
       value: Plat2 (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3718,6 +3958,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat1 (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 3246821828155630554, guid: 46cb416279aa3584b9fa4ff0a3764468, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3779,6 +4023,10 @@ PrefabInstance:
     - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
       propertyPath: m_Name
       value: Plat2 (10)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3842,6 +4090,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat2 (14)
       objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3904,6 +4156,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat2 (39)
       objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3928,7 +4184,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1912295033586930551, guid: 46cb416279aa3584b9fa4ff0a3764468, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 12
+      value: 11.5
       objectReference: {fileID: 0}
     - target: {fileID: 1912295033586930551, guid: 46cb416279aa3584b9fa4ff0a3764468, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3965,6 +4221,10 @@ PrefabInstance:
     - target: {fileID: 3246821828155630554, guid: 46cb416279aa3584b9fa4ff0a3764468, type: 3}
       propertyPath: m_Name
       value: Plat1 (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3246821828155630554, guid: 46cb416279aa3584b9fa4ff0a3764468, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4028,6 +4288,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat2 (38)
       objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4090,6 +4354,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat2 (26)
       objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4114,7 +4382,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1912295033586930551, guid: 46cb416279aa3584b9fa4ff0a3764468, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 13.5
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 1912295033586930551, guid: 46cb416279aa3584b9fa4ff0a3764468, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4151,6 +4419,10 @@ PrefabInstance:
     - target: {fileID: 3246821828155630554, guid: 46cb416279aa3584b9fa4ff0a3764468, type: 3}
       propertyPath: m_Name
       value: Plat1 (6)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3246821828155630554, guid: 46cb416279aa3584b9fa4ff0a3764468, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4214,6 +4486,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Plat2 (37)
       objectReference: {fileID: 0}
+    - target: {fileID: 7749333542743103908, guid: 81d86188cbd40034296ed80f8bf60c06, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4275,6 +4551,10 @@ PrefabInstance:
     - target: {fileID: 3246821828155630554, guid: 46cb416279aa3584b9fa4ff0a3764468, type: 3}
       propertyPath: m_Name
       value: Plat1 (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3246821828155630554, guid: 46cb416279aa3584b9fa4ff0a3764468, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4433,3 +4713,4 @@ SceneRoots:
   - {fileID: 1353083039}
   - {fileID: 217759573}
   - {fileID: 1266268754}
+  - {fileID: 761162200}
